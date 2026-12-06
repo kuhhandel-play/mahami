@@ -1,0 +1,18 @@
+{
+  "name": "مهامي — لوحتك اليومية",
+  "short_name": "مهامي",
+  "description": "عربيتك، الزيت، مواعيد التأمين، وتذكيراتك — في مكان واحد.",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "/mahami/",
+  "scope": "/mahami/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#FBF7F2",
+  "theme_color": "#2E4A42",
+  "icons": [
+    { "src": "/mahami/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/mahami/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/mahami/icons/icon-512-maskable.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
