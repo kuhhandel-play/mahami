@@ -1,4 +1,4 @@
-const CACHE = 'mahami-v1';
+const CACHE = 'mahami-v2';
 const SHELL = ['/mahami/', '/mahami/index.html', '/mahami/manifest.webmanifest', '/mahami/icons/icon-192.png', '/mahami/icons/icon-512.png'];
 
 self.addEventListener('install', (event) => {
