@@ -39,7 +39,7 @@ var AP_SPEC=[
   ["جهاز هضمي",["جهاز هضمي","هضمي","هضميه"]],
   ["كشف",["كشف عام","كشف"]]
 ];
-var AP_STOP=/^(?:الاسم|اسم|العياده|عياده|التخصص|القسم|الكشف|التاريخ|تاريخ|اليوم|يوم|الشيفت|شيفت|الوقت|الساعه|الميعاد|وقت|كود|رقم|الحجز|الموعد|موعد|اتحجز|اتحجزت|محجوز|تم|كشف|استشاري|استشاريه|الاحد|الاثنين|الاتنين|التلات|الثلاث|الثلاثاء|الاربع|الاربعاء|الخميس|الجمعه|السبت|النهارده|بكره|منوف|التامين|الصحي|ده|الايصال|ايصال|من|الي|ل|في|فى|علي|على)$/;
+var AP_STOP=/^(?:الاسم|اسم|العياده|عياده|التخصص|القسم|الكشف|التاريخ|تاريخ|اليوم|يوم|الشيفت|شيفت|الوقت|الساعه|الميعاد|وقت|كود|رقم|الحجز|الموعد|موعد|اتحجز|اتحجزت|محجوز|تم|كشف|استشاري|استشاريه|الاحد|الاثنين|الاتنين|التلات|الثلاث|الثلاثاء|الاربع|الاربعاء|الخميس|الجمعه|السبت|النهارده|بكره|التامين|الصحي|ده|الايصال|ايصال|من|الي|ل|في|فى|علي|على)$/;
 function apPad(n){return String(n).padStart(2,"0")}
 function apDateStr(d){return d.getFullYear()+"-"+apPad(d.getMonth()+1)+"-"+apPad(d.getDate())}
 function apToday(){var n=new Date();return new Date(n.getFullYear(),n.getMonth(),n.getDate())}
@@ -105,11 +105,14 @@ function apKnownName(line,ctx){
 }
 function apNameWords(raw){
   var words=String(raw||"").replace(/[0-9\u0660-\u0669\u06F0-\u06F9]/g," ").split(/[\s,،.؛;:()\[\]\-–—_\/]+/);
-  var keep=[];
+  var keep=[],afterClinic=false;
   for(var i=0;i<words.length;i++){
     var w=words[i].replace(/[^\u0621-\u064A\u0660-\u0669]/g,"");
-    if(w.length<2)continue;
+    if(w.length<2){afterClinic=false;continue}
     var nw=apNorm(w);
+    var isClinic=nw==="عياده";
+    if(afterClinic){afterClinic=isClinic;continue}
+    afterClinic=isClinic;
     if(AP_STOP.test(nw))continue;
     var sp=apExtractSpec(w);
     if(sp)continue;
@@ -255,7 +258,7 @@ function apImportSection(props){
     ]}),
     open?c.jsxs("div",{style:{marginTop:"12px"},children:[
       c.jsx("p",{className:"sh-help",children:"الصق رسالة المواعيد زي ما هي: الاسم، العيادة، التاريخ، الشيفت، كود الحجز. هحوّلها لبنود تراجعها قبل ما تتحفظ."}),
-      c.jsx("textarea",{id:"ap-import-text",className:"sh-textarea",rows:6,dir:"auto",style:{fontFamily:"inherit",fontSize:"15px",lineHeight:"1.7",textAlign:"right"},placeholder:"الاسم: رجاء إبراهيم وهدان\nالعيادة: القلب\nالتاريخ: 22/12/2026\nالشيفت: 9 - 10\nكود الحجز: 458792",value:txt,onChange:function(e){setTxt(e.target.value)}}),
+      c.jsx("textarea",{id:"ap-import-text",className:"sh-textarea",rows:6,dir:"auto",style:{fontFamily:"inherit",fontSize:"15px",lineHeight:"1.7",textAlign:"right"},placeholder:"الاسم: ...\nالعيادة: ...\nالتاريخ: ...\nالشيفت: ...\nكود الحجز: ...",value:txt,onChange:function(e){setTxt(e.target.value)}}),
       c.jsxs("div",{style:{marginTop:"12px",display:"flex",gap:"10px",flexWrap:"wrap"},children:[
         c.jsx("button",{id:"ap-import-convert",type:"button",className:"file-button","data-variant":"primary",onClick:convert,disabled:!ready||!txt.trim(),children:"حوّل لمواعيد"}),
         preview.length?c.jsx("button",{type:"button",className:"file-button","data-variant":"secondary",onClick:function(){setPreview([]);setMsg("")},children:"إلغاء"}):null
