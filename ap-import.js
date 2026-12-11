@@ -18,6 +18,9 @@ function apNorm(s){
     .replace(/\s+/g," ")
     .trim();
 }
+function apWords(s){
+  return apNorm(s).replace(/[^\u0621-\u064AA-Za-z0-9\s]/g," ").replace(/\s+/g," ").trim();
+}
 var AP_DAYS={"الاحد":0,"الاثنين":1,"الاتنين":1,"الثلاثاء":2,"التلات":2,"الثلاث":2,"الاربعاء":3,"الاربع":3,"الخميس":4,"الجمعه":5,"السبت":6};
 var AP_SPEC=[
   ["المخ والأعصاب",["مخ واعصاب","المخ والاعصاب","اعصاب","عصاب","مخ"]],
@@ -61,7 +64,7 @@ function apExtractDate(s){
   return null;
 }
 function apExtractWeekday(s){
-  var n=apNorm(s);
+  var n=apWords(s);
   for(var k in AP_DAYS){if(new RegExp("(^|\\s)"+k+"(\\s|$)").test(n))return{idx:AP_DAYS[k],key:k}}
   return null;
 }
@@ -79,7 +82,7 @@ function apExtractTime(s){
   return{text:h1+":"+apPad(mi1)+" \u2013 "+h2+":"+apPad(mi2)+(suffix?" "+suffix:""),raw:m[0]};
 }
 function apExtractSpec(s){
-  var n=apNorm(s);
+  var n=apWords(s);
   for(var i=0;i<AP_SPEC.length;i++){
     var label=AP_SPEC[i][0],keys=AP_SPEC[i][1];
     for(var j=0;j<keys.length;j++){
@@ -90,7 +93,7 @@ function apExtractSpec(s){
   return null;
 }
 function apKnownName(line,ctx){
-  var n=apNorm(line),names=(ctx&&ctx.names)||[];
+  var n=apWords(line),names=(ctx&&ctx.names)||[];
   for(var i=0;i<names.length;i++){
     var full=String(names[i]||""),f=apNorm(full);
     if(!f)continue;
